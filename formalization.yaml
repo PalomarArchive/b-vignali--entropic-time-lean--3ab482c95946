@@ -1,0 +1,189 @@
+version: "v0.4"
+project:
+  name: "Entropic time in Lorentzian geometry: regularity and discontinuities"
+  description: >-
+    Let rho be a probability density on a space-time. Among the functions with
+    values in [0,1] that do not decrease along causal curves, the entropic time
+    maximizes the integral of rho times the logarithm of the Lorentzian norm of
+    the differential. It is the limit of the normalized ranks in a uniform
+    random total order, compatible with causality, of N points sampled with
+    density rho. Fourteen theorems on it are proved on flat space-times. If rho lies between two positive constants, the entropic time
+    exists, is unique and is in W^{1,p} for some p larger than 1; the gain p-1
+    is of order one over the square root of the contrast of rho. Two exponential
+    moments of rho and 1/rho are enough for a Sobolev entropic time when their
+    exponents satisfy 1/beta+1/gamma at most 2, and above this threshold no
+    integrability better than L^1 is guaranteed. In every dimension at least
+    five, some density between two positive constants has a discontinuous
+    entropic time, and near a discontinuity the normalized ranks do not converge
+    uniformly. With only one bound on rho, in every dimension at least two, the
+    entropic time can jump across a null hypersurface, and the weak
+    Euler-Lagrange equation can fail. Last, when the Euler-Lagrange equation has
+    a classical solution, the ranks converge to it uniformly at an exponential
+    rate, and the smoothed leaves of a uniform total order converge to its level
+    sets, for a fixed number of points and for a Poisson process. This is the
+    conclusion of part (a) of Conjecture 7.1 of N. N. Al-Jiddah in one case only: a
+    slab with flat torus sections and a conformally flat metric, when a classical
+    solution is assumed to exist.
+  authors:
+    - name: "Benoit Vignali"
+      orcid: "0009-0007-3541-4077"
+  responsible_maintainers:
+    - name: "Benoit Vignali"
+      orcid: "0009-0007-3541-4077"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP", "math.PR"]
+  msc2020: ["35B65", "49N60", "53C50", "49Q20", "06A07", "60D05"]
+
+sources:
+  - title: "Entropic time in Lorentzian geometry: regularity and discontinuities"
+    authors: ["Benoit Vignali"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25544632"
+    location: "Theorems 8.2, 8.21, 8.22(b), 10.1, 10.6, 10.7, 11.1(b), 16.7, 17.7 and Corollaries 8.13, 15.4, 17.9 of version 2 (same numbers in version 1)"
+    relationship: formalizes
+    note: >-
+      The theorems are formalized on flat space-times. Some examples use another
+      explicit density. The differences are listed under fidelity and in
+      README.md.
+related_formalizations: []
+
+status:
+  scope: >-
+    Fourteen theorems on the flat slab [0,1] x R^d/Z^d, or on the product of a
+    flat cylinder and of a flat torus. Not covered: curved metrics, existence of
+    a maximizer for a general density, strong duality, continuity in dimension
+    at most four, typical densities, estimates near null boundaries, existence of a
+    classical solution (except for densities that depend on time only and for one
+    explicit example that depends on space), and the
+    convergence of the ranks when there is none.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Several agents read the article, wrote and compiled the Lean proofs
+        against Mathlib v4.36.0, and ran the axiom check, Lean's checker and
+        Comparator with independent kernels. Other agents, which had not written
+        the proofs, compared the statements with the article.
+      prompting_notes: >-
+        The author supplied the article and asked for a formalization as complete
+        as possible.
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean development and the documentation were written by the AI system
+    under the author's direction.
+
+fidelity:
+  divergences: >-
+    All theorems: flat space-times instead of regions of curved ones; the
+    entropy differs from that of the article by a constant.
+    two_density_bounds: constants of the flat slab.
+    critical_exponent: slab of height 1 and period 1; the case of equality is not
+    discussed.
+    two_exponential_moments: constants not explicit.
+    no_gain_beyond_threshold: part (b) of Theorem 8.22 only; slab of height 1
+    and period 1 instead of 1/2.
+    ranks_not_uniform_near_jump: by Theorem 11.1(a), not formalized, there is no
+    jump in dimension at most four, so the statement has content for D at least 5
+    only; any function between the lower and upper limits of the entropic time; outer probability for sets that may fail to be
+    measurable.
+    discontinuous_entropic_time: another explicit density, time interval [0,1]
+    instead of [-2,2]; some p larger than 1 instead of the exact range; part (a) of Theorem
+    11.1 (continuity in dimension at most four) is not formalized; the optimality
+    of the current is not stated.
+    jump_smooth_density and jump_density_bounded_below: other profiles, circumference
+    L larger than 4 instead of at least 8; in the second theorem the critical
+    integrability exponent of the density is 12/11, and the exponent 8/5 of
+    Theorem 10.7 and formula (10.1) are not formalized.
+    weak_equation_fails_bounded_above and weak_equation_fails_bounded_below: slab
+    of height 1 instead of 3, other densities; an essential infimum 0 is not
+    stated for the first one; the defect is given by its
+    divergence.
+    ranks_converge: a classical solution is assumed to exist; the article only
+    needs a continuous entropic time; the labels are not treated; the bound in
+    probability is an addition.
+    smoothed_leaves_converge: same hypothesis; level sets instead of the fronts of
+    Theorem 17.7; the local volume slicing of Corollary 17.9 is in the library
+    and not in the statement; that the multiplier of the conjecture vanishes is
+    not formalized.
+    ranks_converge_poisson and smoothed_leaves_converge_poisson: same hypothesis;
+    the process is an independent sequence stopped at an independent Poisson
+    number of points; the exceptional probability is at most 1/nu instead of
+    tending to 0; the article does not state the first one.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    Sessions of the generating system that had not written the proofs compared
+    the statements with the article. No independent human assessment has been
+    made.
+
+alignment:
+  namespace: EntropicTime
+  statements:
+    - source: "Theorem 8.2 (Two density bounds give a Sobolev maximizer)"
+      lean: EntropicTime.two_density_bounds
+      module: Solution
+      status: "proved, on the flat slab"
+    - source: "Corollary 8.13 (The order of the sharp exponent)"
+      lean: EntropicTime.critical_exponent
+      module: Solution
+      status: "proved, on the flat slab"
+    - source: "Theorem 8.21"
+      lean: EntropicTime.two_exponential_moments
+      module: Solution
+      status: "proved, on the flat slab, constants not explicit"
+    - source: "Theorem 8.22(b) (Sharpness of the threshold)"
+      lean: EntropicTime.no_gain_beyond_threshold
+      module: Solution
+      status: "proved, on the flat slab"
+    - source: "Theorem 16.7 (Near a jump the ranks do not converge uniformly)"
+      lean: EntropicTime.ranks_not_uniform_near_jump
+      module: Solution
+      status: "proved, on the flat slab"
+    - source: "Theorem 11.1(b) and Theorem 16.7"
+      lean: EntropicTime.discontinuous_entropic_time
+      module: Solution
+      status: "proved, with another explicit density"
+    - source: "Theorem 10.6 and its products with a flat torus"
+      lean: EntropicTime.jump_smooth_density
+      module: Solution
+      status: "proved, with another explicit profile"
+    - source: "Theorem 10.7 and its products with a flat torus"
+      lean: EntropicTime.jump_density_bounded_below
+      module: Solution
+      status: "proved, with another profile and the exponent 12/11 instead of 8/5"
+    - source: "Theorem 10.1, second density"
+      lean: EntropicTime.weak_equation_fails_bounded_above
+      module: Solution
+      status: "proved, with another density"
+    - source: "Theorem 10.1, first density"
+      lean: EntropicTime.weak_equation_fails_bounded_below
+      module: Solution
+      status: "proved, with another density"
+    - source: "Corollary 15.4 (Uniform concentration up to the boundary)"
+      lean: EntropicTime.ranks_converge
+      module: Solution
+      status: "proved, on the flat slab, for the ranks, when a classical solution exists"
+    - source: "Theorem 17.7 (Leaves on compact causally convex regions) and Corollary 17.9"
+      lean: EntropicTime.smoothed_leaves_converge
+      module: Solution
+      status: "proved, on the flat slab, when a classical solution exists"
+    - source: "Corollary 15.4, for a Poisson process (not stated in the article)"
+      lean: EntropicTime.ranks_converge_poisson
+      module: Solution
+      status: "proved, on the flat slab, when a classical solution exists"
+    - source: "Theorem 17.7 and Corollary 17.9, Poisson case"
+      lean: EntropicTime.smoothed_leaves_converge_poisson
+      module: Solution
+      status: "proved, on the flat slab, when a classical solution exists"
+
+acknowledgements: "Lean 4 and Mathlib."

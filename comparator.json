@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EntropicTime.two_density_bounds",
+    "EntropicTime.critical_exponent",
+    "EntropicTime.two_exponential_moments",
+    "EntropicTime.no_gain_beyond_threshold",
+    "EntropicTime.ranks_not_uniform_near_jump",
+    "EntropicTime.discontinuous_entropic_time",
+    "EntropicTime.jump_smooth_density",
+    "EntropicTime.jump_density_bounded_below",
+    "EntropicTime.weak_equation_fails_bounded_above",
+    "EntropicTime.weak_equation_fails_bounded_below",
+    "EntropicTime.ranks_converge",
+    "EntropicTime.smoothed_leaves_converge",
+    "EntropicTime.ranks_converge_poisson",
+    "EntropicTime.smoothed_leaves_converge_poisson"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
